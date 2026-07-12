@@ -933,16 +933,35 @@ public class RFIDDriverProgrammingUtility extends javax.swing.JFrame {
     // Table display (write)
     // -------------------------------------------------------------------------
 
+    /** Centers string s within a fixed-width field for monospace table columns. */
+    private static String center(String s, int width) {
+        if (s == null) s = "";
+        int len = s.length();
+        if (len >= width) return s;
+        int leftPad  = (width - len) / 2;
+        int rightPad = width - len - leftPad;
+        StringBuilder sb = new StringBuilder(width);
+        for (int i = 0; i < leftPad;  i++) sb.append(' ');
+        sb.append(s);
+        for (int i = 0; i < rightPad; i++) sb.append(' ');
+        return sb.toString();
+    }
+
     private void updateDriverDisplayTable() {
         String header = String.format(
-            "%-16s %-15s %-7s %-7s %-10s %10s %10s\n",
-            "UID", "Model", "Ver", "FactID", "MfgDate", "Curr(mA)", "Status");
-        String separator = new String(new char[82]).replace('\0', '-') + "\n";
+            "%-16s %-15s %s %s %s %s %s\n",
+            "UID", "Model",
+            center("Ver",        7),
+            center("FactID",     8),
+            center("MfgDate",   12),
+            center("Curr(mA)",  11),
+            center("Status",    10));
+        String separator = new String(new char[85]).replace('\0', '-') + "\n";
 
         StringBuilder table = new StringBuilder();
         table.append("\n");
-        table.append("                    Driver Configuration Data\n");
-        table.append("Time:               Date: ").append(dateFormat.format(new Date())).append("\n");
+        table.append("                         Driver Configuration Data\n");
+        table.append("Time:                    Date: ").append(dateFormat.format(new Date())).append("\n");
         table.append(separator);
         table.append(header);
         table.append(separator);
@@ -956,18 +975,24 @@ public class RFIDDriverProgrammingUtility extends javax.swing.JFrame {
         String content = driversDetectedList.getText();
         String[] lines = content.split("\n", -1);
         if (lines.length >= 3) {
-            lines[2] = String.format(" Time: %s   Date: %-14s  Total: %d  OK: %d",
+            lines[2] = String.format(" Time: %s          Date: %-14s Total Drivers: %d    Successful Writes: %d",
                 new SimpleDateFormat("HH:mm:ss").format(new Date()),
                 dateFormat.format(new Date()), totalDrivers, successCount);
         }
 
         String displayStatus = status;
-        if ("Failed".equals(status) || "Error".equals(status) || status.startsWith("Failed") || status.startsWith("Error")) {
+        if ("Failed".equals(status) || "Error".equals(status)
+                || status.startsWith("Failed") || status.startsWith("Error")) {
             displayStatus = status + "***";
         }
 
-        String entry = String.format("%-16s %-15s %-7s %-7s %-10s %10d %s\n",
-            uid, modelNumber, version, factoryId, mfgDate, currentMa, displayStatus);
+        String entry = String.format("%-16s %-15s %s %s %s %s %s\n",
+            uid, modelNumber,
+            center(version,               7),
+            center(factoryId,             8),
+            center(mfgDate,              12),
+            center(String.valueOf(currentMa), 11),
+            center(displayStatus,        10));
 
         driversDetectedList.setText(String.join("\n", lines));
         driversDetectedList.append(entry);
@@ -979,14 +1004,18 @@ public class RFIDDriverProgrammingUtility extends javax.swing.JFrame {
 
     private void updateDriverDisplayTableRead() {
         String header = String.format(
-            "%-16s %-15s %-7s %-7s %-10s %10s\n",
-            "UID", "Model", "Ver", "FactID", "MfgDate", "Curr(mA)");
-        String separator = new String(new char[72]).replace('\0', '-') + "\n";
+            "%-16s %-15s %s %s %s %s\n",
+            "UID", "Model",
+            center("Ver",        7),
+            center("FactID",     8),
+            center("MfgDate",   12),
+            center("Curr(mA)",  11));
+        String separator = new String(new char[75]).replace('\0', '-') + "\n";
 
         StringBuilder table = new StringBuilder();
         table.append("\n");
-        table.append("                    Driver Configuration Data\n");
-        table.append("Time:               Date: ").append(dateFormat.format(new Date())).append("\n");
+        table.append("                   Driver Configuration Data\n");
+        table.append("Time:                   Date: ").append(dateFormat.format(new Date())).append("\n");
         table.append(separator);
         table.append(header);
         table.append(separator);
@@ -1000,13 +1029,17 @@ public class RFIDDriverProgrammingUtility extends javax.swing.JFrame {
         String content = driversDetectedList.getText();
         String[] lines = content.split("\n", -1);
         if (lines.length >= 3) {
-            lines[2] = String.format(" Time: %s   Date: %-14s  Total Drivers: %d",
+            lines[2] = String.format(" Time: %s       Date: %-25s Total Drivers: %d",
                 new SimpleDateFormat("HH:mm:ss").format(new Date()),
                 dateFormat.format(new Date()), totalDrivers);
         }
 
-        String entry = String.format("%-16s %-15s %-7s %-7s %-10s %10d\n",
-            uid, model, version, factoryId, mfgDate, currentMa);
+        String entry = String.format("%-16s %-15s %s %s %s %s\n",
+            uid, model,
+            center(version,               7),
+            center(factoryId,             8),
+            center(mfgDate,              12),
+            center(String.valueOf(currentMa), 11));
 
         driversDetectedList.setText(String.join("\n", lines));
         driversDetectedList.append(entry);
