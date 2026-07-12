@@ -212,7 +212,7 @@ public class RFIDDriverProgrammingUtility extends javax.swing.JFrame {
         logoPanel.setOpaque(false);
         loadLogo();
         logoPanel.add(logoLabel, BorderLayout.CENTER);
-        logoPanel.setPreferredSize(new Dimension(150, 60));
+        logoPanel.setPreferredSize(new Dimension(260, 70));
 
         JPanel titlePanel = new JPanel(new BorderLayout());
         titlePanel.setBackground(new Color(0, 129, 204));
@@ -1251,7 +1251,7 @@ public class RFIDDriverProgrammingUtility extends javax.swing.JFrame {
             System.out.println("Attempting to load logo from: " + logoFile.getAbsolutePath());
             if (logoFile.exists()) {
                 ImageIcon icon = new ImageIcon(logoFile.getAbsolutePath());
-                Image img = icon.getImage().getScaledInstance(130, 50, Image.SCALE_SMOOTH);
+                Image img = icon.getImage().getScaledInstance(240, 60, Image.SCALE_SMOOTH);
                 logoLabel.setIcon(new ImageIcon(img));
             } else {
                 logoLabel.setText("GRE Logo");
