@@ -1,0 +1,4 @@
+bin/
+*.class
+*.log
+archive_settings.properties
